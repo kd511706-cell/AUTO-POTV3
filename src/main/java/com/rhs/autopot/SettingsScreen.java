@@ -30,7 +30,11 @@ public class SettingsScreen extends Screen {
         if(listening!=null){ if(keyCode==GLFW.GLFW_KEY_ESCAPE){listening=null;clearAndInit();return true;} if(listening.equals("auto"))AutoPotClient.autoPotKeyCode=keyCode; else if(listening.equals("restock"))AutoPotClient.restockKeyCode=keyCode; else AutoPotClient.guiKeyCode=keyCode; listening=null; AutoPotClient.saveConfig(); clearAndInit(); return true; }
         return super.keyPressed(keyCode,scanCode,modifiers);
     }
-    private void close(){AutoPotClient.saveConfig();client.setScreen(null);}
+    @Override
+public void close() {
+    AutoPotClient.saveConfig();
+    super.close();
+}
     private static Text modeText(){return Text.literal("Mode: "+(AutoPotClient.autoPotToggleMode?"Auto heal toggle":"Manual throw"));}
     private static Text toggleText(String n,boolean v){return Text.literal(n+": "+(v?"ON":"OFF"));}
     private static Text healText(float v){return Text.literal("Heal below: "+(v/2f)+" hearts");}
